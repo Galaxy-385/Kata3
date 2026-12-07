@@ -14,24 +14,26 @@ The project follows the Ports and Adapters architecture, separating the domain m
 
 ## Project Structure
 
+```text
 src/
-├── main/
-│   ├── java/
-│   │   └── software/ulpgc/kata3/
-│   │       ├── Main.java
-│   │       ├── adapters/
-│   │       │   ├── CsvGameReader.java
-│   │       │   └── GsonJsonWriter.java
-│   │       ├── domain/
-│   │       │   └── model/
-│   │       │       ├── Game.java
-│   │       │       └── GameDataset.java
-│   │       └── ports/
-│   │           ├── GameReader.java
-│   │           └── JsonWriter.java
-│   └── resources/
-│       ├── games.csv
-│       └── expected-games.json
+└── main/
+    ├── java/
+    │   └── software/ulpgc/kata3/
+    │       ├── Main.java
+    │       ├── adapters/
+    │       │   ├── CsvGameReader.java
+    │       │   └── GsonJsonWriter.java
+    │       ├── domain/
+    │       │   └── model/
+    │       │       ├── Game.java
+    │       │       └── GameDataset.java
+    │       └── ports/
+    │           ├── GameReader.java
+    │           └── JsonWriter.java
+    └── resources/
+        ├── games.csv
+        └── expected-games.json
+```
 
 ## Architecture
 
@@ -72,3 +74,47 @@ title,platform,year,genre
 Minecraft,PC,2011,Sandbox
 Super Mario Odyssey,Switch,2017,Platform
 The Witcher 3,PC,2015,RPG
+```
+
+The actual input file contains six video game records.
+
+## Expected Output
+
+The generated JSON contains the source file, the number of valid games and the collection of game objects.
+
+The complete expected output can be found in:
+
+`src/main/resources/expected-games.json`
+
+## Requirements
+
+- JDK 25
+- Maven
+
+Gson 2.15.0 is included as a Maven dependency.
+
+## How to Run
+
+1. Clone the repository:
+
+   `git clone https://github.com/Galaxy-385/Kata3.git`
+
+2. Open the project in IntelliJ IDEA.
+3. Make sure JDK 25 is configured.
+4. Build the project using Maven:
+
+   `mvn clean package`
+
+5. Run the `Main` class.
+
+## Development Iterations
+
+The project was developed incrementally through the following stages:
+
+1. **Domain and interfaces:** Creation of the `Game` model, `GameDataset` and the reader and writer interfaces.
+2. **CSV processing:** Implementation of CSV reading, parsing and validation.
+3. **JSON serialization:** Integration of the main application and implementation of JSON generation using Gson.
+
+## Video Demonstration
+
+[Watch the project demonstration](VIDEO_LINK_HERE)
