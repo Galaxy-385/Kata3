@@ -11,12 +11,14 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class CsvGameReader implements GameReader {
 
-    private static final String EXPECTED_HEADER =
-            "title,platform,year,genre";
+    private static final String[] EXPECTED_HEADER = {
+            "title", "platform", "year", "genre"
+    };
+
+    private final CsvGameParser parser = new CsvGameParser();
 
     @Override
     public GameDataset read(InputStream input, String source) throws IOException {
@@ -26,46 +28,50 @@ public class CsvGameReader implements GameReader {
 
         String header = reader.readLine();
 
-        if (header == null || !EXPECTED_HEADER.equals(header.trim())) {
-            throw new IOException("Invalid CSV header. Expected: " + EXPECTED_HEADER);
+        if (!isValidHeader(header)) {
+            throw new IOException("Invalid CSV header");
         }
 
         List<Game> games = new ArrayList<>();
+        int discardedGames = 0;
         String line;
 
         while ((line = reader.readLine()) != null) {
-            parse(line).ifPresent(games::add);
+            var game = parser.parse(line);
+
+            if (game.isPresent()) {
+                games.add(game.get());
+            } else {
+                discardedGames++;
+            }
         }
 
-        return new GameDataset(source, games.size(), games);
+        return new GameDataset(
+                source,
+                games.size(),
+                discardedGames,
+                games
+        );
     }
 
-    private Optional<Game> parse(String line) {
-        String[] values = line.split(",", -1);
-
-        if (values.length != 4) {
-            return Optional.empty();
+    private boolean isValidHeader(String header) {
+        if (header == null) {
+            return false;
         }
 
-        String title = values[0].trim();
-        String platform = values[1].trim();
-        String year = values[2].trim();
-        String genre = values[3].trim();
+        String[] columns = header.replace("\uFEFF", "")
+                .split(",", -1);
 
-        if (title.isEmpty() || platform.isEmpty()
-                || year.isEmpty() || genre.isEmpty()) {
-            return Optional.empty();
+        if (columns.length != EXPECTED_HEADER.length) {
+            return false;
         }
 
-        try {
-            return Optional.of(new Game(
-                    title,
-                    platform,
-                    Integer.parseInt(year),
-                    genre
-            ));
-        } catch (NumberFormatException e) {
-            return Optional.empty();
+        for (int i = 0; i < columns.length; i++) {
+            if (!EXPECTED_HEADER[i].equals(columns[i].trim())) {
+                return false;
+            }
         }
+
+        return true;
     }
 }
