@@ -1,6 +1,7 @@
 {
   "source": "games.csv",
   "totalGames": 6,
+  "discardedGames": 0,
   "games": [
     {
       "title": "The Legend of Zelda: Breath of the Wild",

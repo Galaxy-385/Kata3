@@ -24,9 +24,7 @@ public class Main {
 
             GameDataset dataset = reader.read(input, "games.csv");
 
-            String json = writer.write(dataset);
-
-            System.out.println(json);
+            System.out.println(writer.write(dataset));
 
         } catch (IOException e) {
             throw new RuntimeException("Error processing CSV file", e);
